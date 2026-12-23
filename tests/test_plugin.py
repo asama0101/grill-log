@@ -112,6 +112,7 @@ def test_distributed_files_are_tracked():
     out = subprocess.run(
         ["git", "ls-files", "--others", "--", "plugins", ".claude-plugin"],
         cwd=ROOT,
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
         check=True,
@@ -123,6 +124,7 @@ def test_distributed_files_are_tracked():
 def test_plugin_validate_strict():
     subprocess.run(
         [shutil.which("claude"), "plugin", "validate", str(PLUGIN), "--strict"],
+        stdin=subprocess.DEVNULL,
         check=True,
     )
 
