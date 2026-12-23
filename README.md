@@ -27,8 +27,6 @@
 
 ### 1. marketplace を登録して、導入する
 
-この手順は、GitHub への公開前のため未検証。
-
 ```
 /plugin marketplace add asama0101/grill-log
 ```
