@@ -1,0 +1,12 @@
+{
+  "name": "grill-log",
+  "owner": { "name": "asama0101 contributors" },
+  "description": "質問で計画を詰め、用語と決定を記録する Claude Code プラグイン。",
+  "plugins": [
+    {
+      "name": "grill-log",
+      "source": "./plugins/grill-log",
+      "description": "計画や設計を、質問を重ねて詰め、用語と決定を GLOSSARY.md・ADR・まとめに記録する。"
+    }
+  ]
+}
