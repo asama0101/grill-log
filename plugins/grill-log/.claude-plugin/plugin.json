@@ -1,6 +1,6 @@
 {
   "name": "grill-log",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "計画や設計を、質問を重ねて詰め、用語を GLOSSARY.md に、重い決定を ADR に、まとめをファイルに記録する。動作確認の OS は Windows 11。",
   "author": { "name": "asama0101 contributors" },
   "license": "MIT",
