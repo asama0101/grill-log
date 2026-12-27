@@ -1,4 +1,4 @@
-状態: 進行中
+状態: 完了
 
 # grill の矛盾の解消と短縮 Implementation Plan
 
@@ -81,13 +81,13 @@
 - Consumes: なし
 - Produces: 節の名前「保存先と状態」（summary-format）、「状態の変え方」（adr-format）、「用語集の場所」（glossary-format）。Task 2 の SKILL.md が、この名前で参照する
 
-- [ ] **Step 1: 済んでいる変更を先に commit する**
+- [x] **Step 1: 済んでいる変更を先に commit する**
 
 作業ツリーに、用語集の保存先を `docs/GLOSSARY.md` に変えた未コミットの変更（4ファイル）がある。この計画のファイルと台帳は含めずに commit する。
 
 件名: `feat: 用語集の保存先を docs/GLOSSARY.md にする`
 
-- [ ] **Step 2: summary-format.md を直す**
+- [x] **Step 2: summary-format.md を直す**
 
 冒頭の説明の1文目を「grill の手順5で、まとめを表示する直前、保存先を聞く直前、中断で保存する直前に読む。」にする。書式のコードブロックは変えない。その後ろの箇条書きを、次に置き換える。
 
@@ -114,7 +114,7 @@
 - ファイル名の題には `\ / : * ? " < > |` を使わない。
 ~~~~
 
-- [ ] **Step 3: adr-format.md を直す**
+- [x] **Step 3: adr-format.md を直す**
 
 「作る条件」の1段落目から、最後の文（「作らない提案をする事情は…」）を消す。「作る例」の行の後ろに、次を足す。
 
@@ -142,7 +142,7 @@
 `採用` の ADR の本文は、追記だけにする。
 ~~~~
 
-- [ ] **Step 4: glossary-format.md を直す**
+- [x] **Step 4: glossary-format.md を直す**
 
 冒頭の説明の1文目を「grill の手順1で用語集を探すときと、手順3で用語集を書く直前に読む。」にする。「1つの文脈か、複数の文脈か」の見出しと箇条書き5つを、次に置き換える。`GLOSSARY-MAP.md` の書式の例は変えない。
 
@@ -159,7 +159,7 @@
 | どれもない | 最初の用語が決まったときに、`docs/GLOSSARY.md` を作る |
 ~~~~
 
-- [ ] **Step 5: 確かめて commit する**
+- [x] **Step 5: 確かめて commit する**
 
 Run: `python -m pytest tests -q`
 Expected: 全件 PASS（`WinError 6` で `test_plugin_validate_strict` だけが落ちたら、環境の問題なので `< /dev/null` を付けて再実行する）
@@ -176,7 +176,7 @@ Expected: 全件 PASS（`WinError 6` で `test_plugin_validate_strict` だけが
 - Consumes: Task 1 の節「保存先と状態」「状態の変え方」「用語集の場所」
 - Produces: 手順1〜5 の番号と名前（今と同じ）
 
-- [ ] **Step 1: 本文を次の全文に置き換える**
+- [x] **Step 1: 本文を次の全文に置き換える**
 
 ~~~~md
 # grill: 質問で計画を詰め、用語と決定を記録する
@@ -296,12 +296,12 @@ Expected: 全件 PASS（`WinError 6` で `test_plugin_validate_strict` だけが
 5. 保存先と、次にすることを1行で書く。
 ~~~~
 
-- [ ] **Step 2: 文字数とテストを確かめる**
+- [x] **Step 2: 文字数とテストを確かめる**
 
 Run: `python -m pytest tests -q`
 Expected: 全件 PASS。あわせて、本文の文字数を数え、5,025 未満であることを報告する。
 
-- [ ] **Step 3: commit する**
+- [x] **Step 3: commit する**
 
 件名: `fix: grill の矛盾を直し、本文を短くする`
 
@@ -313,12 +313,12 @@ Expected: 全件 PASS。あわせて、本文の文字数を数え、5,025 未�
 - Consumes: `main` の SKILL.md・references と、Task 2 のあとの同じファイル
 - Produces: 旧→新の対応表、10場面の結果
 
-- [ ] **Step 1: 決まりの対応表を作る**
+- [x] **Step 1: 決まりの対応表を作る**
 
 実装役とは別のサブエージェントが、旧版の項目（段落・箇条書き・コードブロック）を1つずつ、新版の場所に対応づける。変わった項目は「直すこと」の表の番号か、用語集の保存先の変更に結びつける。
 Expected: 行き先のない項目が0件、理由のない変更が0件。
 
-- [ ] **Step 2: 場面ごとの動作を確かめる**
+- [x] **Step 2: 場面ごとの動作を確かめる**
 
 別のサブエージェントに、新版のファイルと下の場面だけを渡し、「次に何をするか」を答えさせる。期待する動作は渡さない。
 
@@ -347,7 +347,7 @@ Expected: 10場面とも期待どおり。机上の確認なので、報告に�
 - Consumes: Task 3 の結果（合格）
 - Produces: なし
 
-- [ ] **Step 1: 文書を直す**
+- [x] **Step 1: 文書を直す**
 
 - `README.md` の警告の「追記・更新だけで、削除はしない。」を「追記・更新だけで、削除はしない（完了したまとめは `docs/plans/archive/` へ移す）。」にする。
 - `docs/development.md` の「設計の判断」の表に、次の2行を足す。
@@ -355,14 +355,14 @@ Expected: 10場面とも期待どおり。机上の確認なので、報告に�
   - スクリプトと Hook を持たない｜依存なしで動くようにする。決まりは書式ファイルの1か所に寄せて、食い違いを防ぐ
 - `NOTICE` の最後の行（ADR の書式の変更）の後ろに、「用語集の置き場（`docs/GLOSSARY.md`）も、出典（リポジトリの直下）から変更しています。」を足す。
 
-- [ ] **Step 2: 固定の完了条件を満たす**
+- [x] **Step 2: 固定の完了条件を満たす**
 
 1. SPEC: `docs/spec/` がないので、更新は不要。
 2. ADR: 不要。設計の理由は `docs/development.md` に書いた。
 3. `plugin.json` の `version` を `0.1.2` にする。
 4. この計画の状態を `完了` にして `docs/plans/archive/` へ移し、台帳の行を消す。
 
-- [ ] **Step 3: 確かめて commit する**
+- [x] **Step 3: 確かめて commit する**
 
 Run: `python -m pytest tests -q`、`python -m ruff check tests`、`python -m ruff format --check tests`、`claude plugin validate plugins/grill-log --strict`
 Expected: すべて成功
