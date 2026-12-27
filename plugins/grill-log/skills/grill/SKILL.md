@@ -40,7 +40,7 @@ description: 計画・設計・決定・アイデアを、質問を重ねて詰�
 |---|---|
 | `${CLAUDE_PLUGIN_ROOT}/skills/grill/references/glossary-format.md` | 用語集を探すとき、書くとき |
 | `${CLAUDE_PLUGIN_ROOT}/skills/grill/references/adr-format.md` | ADR を作るとき、決定が変わった・取り下げたとき、状態を変えるとき |
-| `${CLAUDE_PLUGIN_ROOT}/skills/grill/references/summary-format.md` | まとめを見せるとき、保存するとき |
+| `${CLAUDE_PLUGIN_ROOT}/skills/grill/references/summary-format.md` | まとめを見せるとき、保存先を聞くとき、保存するとき |
 | `${CLAUDE_PLUGIN_ROOT}/skills/grill/references/ledger-format.md` | 台帳を作るとき、直すとき |
 
 ## 全体の流れ
@@ -94,7 +94,7 @@ description: 計画・設計・決定・アイデアを、質問を重ねて詰�
 - **用語**: 決まるたびに、その場で用語集を更新する。まとめて書かない。あいまいな言葉には、正式な用語を提案する（例: 「account は Customer か User か」）。用語集の定義と食い違う言葉は、その場で指摘して、どちらの意味かを聞く。
 - **概念どうしの関係**: 話に出たら、端の場合を突く具体的な場面を作って試し、境界をはっきりさせる。
 - **ADR**: 戻しにくく、文脈なしでは意外で、本物のトレードオフから生まれた決定は、確認せずに ADR を作る。3つが揃わない決定は、まとめにだけ書く。
-- **台帳**: ADR と、台帳に載せるまとめ（summary-format の表で決まる）を作ったら、更新する。
+- **台帳**: ADR と、台帳に載せるまとめ（summary-format の「保存先と状態」で決まる）を作ったら、更新する。
 
 記録したら、ファイル名と1行の内容を、次のラウンドの冒頭に書く。
 
