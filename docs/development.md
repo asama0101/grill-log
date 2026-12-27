@@ -34,4 +34,4 @@ grill-log/
 
 - `python -m pytest tests -q`: `plugin-rules.md` の E1・E2 の検査。
 - `claude plugin validate plugins/grill-log --strict`: 公式の検証。
-- 目的の確認（E3）は、テストにできない。新しい作業フォルダで `/grill-log:grill` を呼び、記録の有無を聞かれること、質問が出ること、用語が決まったときに `GLOSSARY.md` が作られることを目視する。
+- 目的の確認（E3）は、テストにできない。新しい作業フォルダで `/grill-log:grill` を呼び、記録の有無を聞かれること、質問が出ること、用語が決まったときに `docs/GLOSSARY.md` が作られることを目視する。

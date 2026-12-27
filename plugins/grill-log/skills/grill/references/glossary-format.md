@@ -31,8 +31,10 @@ _避ける言葉_: 請求、支払い依頼
 ## 1つの文脈か、複数の文脈か
 
 - 作業フォルダの直下に `GLOSSARY-MAP.md` があれば、複数の文脈を持つ構成。`GLOSSARY-MAP.md` を読んで、話題に合う文脈の `GLOSSARY.md` を選ぶ。選べなければ、ユーザーに聞く。
-- 直下に `GLOSSARY.md` だけがあれば、1つの文脈。
-- どちらもなければ、最初の用語が決まったときに、直下に `GLOSSARY.md` を作る。
+- `GLOSSARY-MAP.md` がなければ、1つの文脈。作業フォルダの `docs/GLOSSARY.md` を使う。
+- `docs/GLOSSARY.md` がなく、直下に `GLOSSARY.md` があれば、直下のファイルを使い続ける。`docs/` に2つ目を作らない。
+- どれもなければ、最初の用語が決まったときに、`docs/GLOSSARY.md` を作る。
+- 複数の文脈を持つ構成で、選んだ文脈の `GLOSSARY.md` がまだなければ、地図に書かれた場所に作る。
 
 `GLOSSARY-MAP.md` の書式:
 
@@ -41,8 +43,8 @@ _避ける言葉_: 請求、支払い依頼
 
 ## 文脈
 
-- [注文](./src/ordering/GLOSSARY.md): 顧客の注文を受けて追跡する
-- [請求](./src/billing/GLOSSARY.md): 請求書を作り、支払いを処理する
+- [注文](./src/ordering/docs/GLOSSARY.md): 顧客の注文を受けて追跡する
+- [請求](./src/billing/docs/GLOSSARY.md): 請求書を作り、支払いを処理する
 
 ## 関係
 
