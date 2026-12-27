@@ -1,4 +1,4 @@
-状態: 進行中
+状態: 完了
 
 # grill の全体レビューの指摘を直す Implementation Plan
 
@@ -43,7 +43,7 @@
 - Consumes: なし
 - Produces: なし（節名と手順の番号は変えない）
 
-- [ ] **Step 1: 次の15か所を差し替える**
+- [x] **Step 1: 次の15か所を差し替える**
 
 「旧」は、どれもファイルに1回だけ出る。`…/grill/` は `plugins/grill-log/skills/grill/`。
 
@@ -152,16 +152,16 @@
 新: `docs/GLOSSARY.md` がなく、直下に `GLOSSARY.md` があれば、直下のファイルが更新される
 ~~~~
 
-- [ ] **Step 2: テストと文字数を確かめる**
+- [x] **Step 2: テストと文字数を確かめる**
 
 Run: `python -m pytest tests -q --capture=sys < /dev/null`
 Expected: 17件 PASS。SKILL.md の本文は 3,961 文字（計画の時点で、複製に当てて確認済み）。
 
-- [ ] **Step 3: commit する**
+- [x] **Step 3: commit する**
 
 件名: `fix: 再開した相談の保存先など、レビューの指摘を直す`
 
-- [ ] **Step 4: 別のサブエージェントが確かめる**
+- [x] **Step 4: 別のサブエージェントが確かめる**
 
 実装役とは別の1体が、差分と、下の場面の動作を確かめる。場面を答えさせるときは、期待する動作を渡さない。
 
@@ -185,13 +185,13 @@ Expected: 5場面とも期待どおりで、新しい矛盾がない。不合格
 - Consumes: Task 1 の合格
 - Produces: なし
 
-- [ ] **Step 1: 固定の完了条件を満たす**
+- [x] **Step 1: 固定の完了条件を満たす**
 
 1. SPEC: `docs/spec/` がないので、更新は不要。
 2. ADR: 不要。残す理由のある設計の決定はない。
 3. 状態を `完了` にして `docs/plans/archive/` へ移し、台帳の行を消す。
 
-- [ ] **Step 2: 確かめて commit する**
+- [x] **Step 2: 確かめて commit する**
 
 Run: `python -m pytest tests -q --capture=sys < /dev/null`、`python -m ruff check tests`、`python -m ruff format --check tests`、`claude plugin validate plugins/grill-log --strict`
 Expected: すべて成功
